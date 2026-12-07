@@ -181,3 +181,7 @@ form.lead-form{display:grid;gap:14px;padding:24px}
 .world-cap b{font:700 16px "Space Grotesk",sans-serif}.world-cap span{font-size:14px;color:var(--mut)}
 .world .hint{left:auto;right:16px;bottom:16px}
 @media(max-width:600px){.world{height:480px}.world .pin{padding:5px 8px 6px}.world .pin b{font-size:12.5px}.world .pin span,.world .pin .long{display:none}.world .pin .short{display:block}.world-cap{right:16px;max-width:none;padding:10px 12px}.world-cap span{font-size:13px}}
+
+/* team cards */
+.person{display:flex;gap:18px;align-items:flex-start}.person img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--edge);box-shadow:0 0 0 3px rgba(45,226,208,.25)}.person .role{color:var(--teal);font-weight:600;margin:4px 0 8px}.person .li{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#7cb8ff;font-weight:600;text-decoration:none;font-size:15px}.person .li:hover{text-decoration:underline}
+@media(max-width:600px){.person{flex-direction:column}}
