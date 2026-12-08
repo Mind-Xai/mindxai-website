@@ -81,6 +81,11 @@ def person_ld(SITE):
 
 CSS3 = '''
 /* --- added: batch 3 --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,svg{max-width:100%}
+img{height:auto}
+.card img{max-width:100%}
+.card .cimg,.media>img,.banner,.gal img,.ctl-img{display:block}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#000;padding:8px 14px;border-radius:8px}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .xpop{position:fixed;inset:0;z-index:90;background:rgba(5,6,12,.72);display:grid;place-items:center;padding:16px}.xpop[hidden]{display:none!important}

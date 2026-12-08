@@ -1,4 +1,5 @@
-import os, json, html, sys
+import os, json, html, sys, time
+VER=str(int(time.time()))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from more import *
 import more2, more3
@@ -18,7 +19,7 @@ def head(title,desc,page,extra=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{SITE}/{'' if page=='index.html' else page}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}/{'' if page=='index.html' else page}"><meta property="og:image" content="{SITE}/assets/{ogimg(page)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/{ogimg(page)}"><meta name="theme-color" content="#07080d">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css?v={VER}">
 <script type="application/ld+json">{json.dumps(ORG)}</script>{extra}</head><body><div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'''
 
 def top(page):
@@ -55,6 +56,8 @@ THREE='''<script src="assets/control.js"></script><script>(function(){var st=doc
 WORLD='''<div class="stage world" id="world"><div class="world-pins" id="world-pins"></div><div class="world-cap glass"><b>Walk around Mind XAI</b><span>Every building is a service. Tap one to open it.</span></div><div class="hint">Drag to turn the city · Ctrl + scroll to zoom</div><noscript><p class="note" style="padding:20px">Turn on JavaScript to explore the 3D city.</p></noscript></div>'''
 WTHREE='''<script>(function(){var st=document.getElementById("world");if(!st)return;var done=false;function load(){if(done)return;done=true;var a=document.createElement("script");a.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";a.onload=function(){var b=document.createElement("script");b.src="assets/world3d.js";document.body.appendChild(b);};document.body.appendChild(a);}if(!("IntersectionObserver" in window)){load();return;}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:"600px"}).observe(st);})();</script>'''
 
+THREE=THREE.replace('assets/control.js','assets/control.js?v='+VER).replace('assets/fleet3d.js','assets/fleet3d.js?v='+VER)
+WTHREE=WTHREE.replace('assets/world3d.js','assets/world3d.js?v='+VER)
 CTL='''<section class="band ctl-band"><div class="wrap"><div class="sec-head"><h2>Live fleet control room</h2><p class="lead">The same four trucks as the 3D view, seen the way a dispatcher sees them. Watch what happens to alerts when a truck loses signal.</p></div>
 <div class="ctl glass"><div class="kpis"><div><span>Trucks on cloud</span><b id="k-on">4 / 4</b><small id="k-off">0 on S-Node</small></div><div><span>Alerts handled</span><b id="k-alerts">0</b><small>this session</small></div><div><span>Distance driven</span><b id="k-km">0</b><small id="k-offkm">0 km with no signal</small></div></div>
 <div class="ctl-grid"><div class="ctl-card"><h3>Route map</h3><canvas id="ctl-map" aria-label="Route map with truck positions"></canvas></div>
