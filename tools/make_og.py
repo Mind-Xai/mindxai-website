@@ -47,16 +47,16 @@ def make(slug, kicker, title, bgimg):
     im.convert('RGB').save(os.path.join(A, f'og-{slug}.jpg'), quality=84)
 
 P = [('index', 'AI · Back office · Fleet AI', 'AI that works for your business, even where the internet doesn\'t', 'hero-home.jpg'),
-     ('back-office', 'Back-office teams', 'Your back office, without the overhead. From HR to invoicing, on one secure platform', 'control-room.jpg'),
+     ('back-office', 'Back-office teams', 'Your back office, without the overhead. From HR to invoicing, on one secure platform', 'bo-team.jpg'),
      ('services', 'Services & pricing', 'Back-office teams, AI automation, websites and fleet AI', 'hero-home.jpg'),
      ('fleet-ai', 'S-Node · Fleet AI', 'The AI rides inside the truck, even with no signal', 'snode-cab.jpg'),
-     ('calculator', 'Free calculator', 'How much could you save on back-office work?', 'control-room.jpg'),
+     ('calculator', 'Free calculator', 'How much could you save on back-office work?', 'bo-docs.jpg'),
      ('industries', 'Industries', 'Back-office and AI support, set up for your industry', 'control-room.jpg'),
      ('compare', 'Compare options', 'In-house vs freelancers vs large BPO vs Mind XAI', 'control-room.jpg'),
-     ('resources', 'Free downloads', 'Checklists and sample reports for back-office and AI', 'ai-brain.jpg'),
-     ('about', 'About Mind XAI', 'Built by people who have run vehicles, not just code', 'hero-fleet.jpg'),
+     ('resources', 'Free downloads', 'Checklists and sample reports for back-office and AI', 'resources.jpg'),
+     ('about', 'About Mind XAI', 'Built by people who have run vehicles, not just code', 'founder-office.jpg'),
      ('contact', 'Get a fixed quote', 'Tell us what you need. Fixed quote within one business day', 'hero-home.jpg')]
 for s, k, t, b in P: make(s, k, t, b)
 for d in more2.IND + more3.IND_MORE:
-    make('industry-' + d[0], 'Industry · ' + d[1].replace('&', 'and'), d[3], 'snode-cab.jpg' if d[2] == 'truck' else 'control-room.jpg')
+    make('industry-' + d[0], 'Industry · ' + d[1].replace('&', 'and'), d[3], more2.IMG.get(d[0], 'bo-team') + '.jpg')
 print('ok', len(P) + len(more2.IND) + len(more3.IND_MORE))

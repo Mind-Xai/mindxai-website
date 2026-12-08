@@ -103,6 +103,9 @@ def crumbs(items): return ld({"@context": "https://schema.org", "@type": "Breadc
 
 COMMON_FAQ = [('How quickly can we start?', 'After a free process review, a 2-week pilot can usually start within a week.'), ('How much does it cost?', 'A 2-week pilot is $450 for one team member, and a full-time dedicated team member starts from $899 per month. You get a fixed quote first.'), ('Is our data safe?', 'We sign an NDA before any data is shared, use named accounts with two-step login, and keep a full audit trail.')]
 
+IMG = {'trucking-logistics': 'ind-logistics', 'freight-forwarding': 'ind-logistics', 'insurance-agencies': 'ind-insurance', 'property-management': 'ind-property', 'construction-contractors': 'ind-construction', 'waste-environmental': 'ind-waste', 'equipment-rental': 'ind-construction', 'ecommerce-retail': 'bo-docs', 'accounting-firms': 'bo-docs', 'healthcare-clinics': 'bo-team', 'law-firms': 'bo-docs', 'moving-relocation': 'ind-logistics'}
+def banner(img, alt, pos='50% 50%'):
+    return f'<section class="band bannerband"><div class="wrap"><img class="banner" style="object-position:{pos}" src="assets/{img}.jpg" width="1344" height="756" alt="{alt}" loading="eager" fetchpriority="high"></div></section>'
 def industry_page(head, top, FOOT, cta, wa, d):
     slug, short, icon, h1, lead, pains, tasks, ai, faq = d
     page = f'industry-{slug}.html'
@@ -115,6 +118,7 @@ def industry_page(head, top, FOOT, cta, wa, d):
     others = ''.join(f'<a href="industry-{x[0]}.html">{x[1].replace("&", "&amp;")}</a>' for x in IND if x[0] != slug)
     return head(f'{h1} | Mind XAI', lead[:155], page, extra) + top('industries.html') + f'''
 <main><section class="pagehead band"><div class="wrap"><p class="kicker"><a href="industries.html">Industries</a> · {short.replace('&', '&amp;')}</p><h1>{h1.replace('&', '&amp;')}</h1><p class="lead">{lead} Often for around half the cost of hiring in-house, on one secure platform where every entry is recorded.</p><div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn hv" href="contact.html?service=Back-office#brief">Get a fixed quote</a><a class="btn ghost" href="calculator.html">Estimate your savings</a></div></div></section>
+{banner(IMG.get(slug, 'bo-team'), 'Illustration: ' + short.replace('&', 'and') + ' work supported by a back-office team')}
 <section class="band"><div class="wrap"><div class="sec-head"><h2>Sound familiar?</h2><p class="lead">The problems we hear most from {short.lower().replace('&', 'and')} teams.</p></div><div class="grid3">{pl}</div></div></section>
 <section class="band tint"><div class="wrap grid2"><div><h2>What our team takes over</h2><p class="lead" style="margin-top:12px">A dedicated, AI-assisted team, trained on your rules and working your business hours. A person checks and signs off every task.</p></div><div class="card svc"><h3>{ic(icon)}Back-office tasks</h3><ul>{tl}</ul></div></div></section>
 <section class="band"><div class="wrap grid2"><div><h2>Where AI helps next</h2><p class="lead" style="margin-top:12px">Once the routine work is steady, we add automation that saves more time.</p></div><div class="card svc"><h3>{ic('robot')}AI add-ons</h3><ul>{al}</ul></div></div></section>
@@ -134,6 +138,7 @@ def calculator(head, top, FOOT, cta, wa):
     form = mini_form('calculator', 'Want a fixed quote for these roles?', 'We send a written quote based on your real tasks within one business day.', 'Send me a quote', '<input type="hidden" name="size" id="calc-size" value="">', 'Calculator quote request')
     return head('Back-Office Savings Calculator | In-House vs Mind XAI', 'Estimate how much you could save by moving back-office roles such as data entry, invoicing and payroll admin to a dedicated Mind XAI team.', 'calculator.html', crumbs([('Home', ''), ('Savings calculator', 'calculator.html')])) + top('calculator.html') + f'''
 <main><section class="pagehead band"><div class="wrap"><h1>Back-office savings calculator</h1><p class="lead">Enter what one back-office role costs you today. The estimate updates as you type.</p></div></section>
+{banner('bo-docs', 'Invoice on a laptop and checked documents on a desk')}
 <section class="band"><div class="wrap calc"><div class="glass calc-in"><label>How many back-office roles?<input type="number" id="c-n" min="1" max="200" value="3"></label><label>Monthly salary per role (USD)<input type="number" id="c-s" min="0" step="50" value="2500"></label><label>Extra costs on top of salary <output id="c-ov-o">30%</output><input type="range" id="c-ov" min="0" max="80" value="30"><span class="note">Benefits, visas, recruitment, training, office space and equipment.</span></label><label>Mind XAI monthly price per role (USD)<input type="number" id="c-m" min="0" step="50" value="899"><span class="note">Our starting price for a full-time dedicated team member. Your quote may differ.</span></label></div>
 <div class="glass calc-out" aria-live="polite"><p class="note">Estimated yearly saving</p><div class="big" id="c-save">$0</div><p id="c-pct" class="lead" style="margin-top:4px"></p><div class="bars"><div><span>In-house per year</span><i id="b-in"></i><b id="c-in"></b></div><div><span>Mind XAI per year</span><i id="b-mx"></i><b id="c-mx"></b></div></div><p class="note" style="margin-top:14px">Estimate only. Your real cost depends on hours, shift and task complexity; we confirm it with a fixed written quote.</p></div></div></section>
 <section class="band tint"><div class="wrap grid2"><div><h2>Make it real</h2><p class="lead" style="margin-top:12px">A free process review turns this estimate into a fixed monthly quote. Or start with a 2-week pilot for $450 and measure the result on your own work.</p><p style="margin-top:16px"><a class="btn ghost" href="back-office.html">See back-office services</a></p></div>{form}</div></section>
@@ -208,6 +213,7 @@ def security(head, top, FOOT, cta):
     g = ''.join(f'<div class="card mini-card"><h3>{ic(a)}{b}</h3><p class="note">{c}</p></div>' for a, b, c in items)
     return head('Security & Data Protection | Mind XAI', 'How Mind XAI protects client data: NDA first, least-privilege access, named accounts, audit trail, data return and DPA on request.', 'security.html', crumbs([('Home', ''), ('Security', 'security.html')])) + top('security.html') + f'''
 <main><section class="pagehead band"><div class="wrap"><h1>Security and data protection</h1><p class="lead">Your documents, systems and customer data are the reason we exist. Here is how we protect them.</p></div></section>
+{banner('secure-platform', 'Documents flowing through a shield and lock to authorised users')}
 <section class="band"><div class="wrap grid3">{g}</div></section>
 <section class="band tint"><div class="wrap grid2"><div><h2>Being straight with you</h2></div><div style="color:var(--mut);font-size:17px;display:grid;gap:10px"><p>Mind XAI is a young company. We do not hold SOC 2 or ISO 27001 certification today. We follow the practices above, put them in writing in your agreement, and will complete your vendor security questionnaire.</p><p>For S-Node fleet pilots, video is processed on the vehicle and stays there unless the fleet chooses to sync it.</p><p>Questions about security? Email <a href="mailto:founder@mindxai.org">founder@mindxai.org</a>.</p></div></div></section>
 {cta()}</main>''' + FOOT + '</body></html>'
@@ -216,6 +222,7 @@ WAITLIST = '<section class="band tint" id="waitlist"><div class="wrap grid2"><di
 
 CSS2 = '''
 /* --- added: growth pages --- */
+.bannerband{padding-top:16px!important;padding-bottom:0!important}.banner{width:100%;height:clamp(200px,34vw,440px);object-fit:cover;border-radius:22px;border:1px solid var(--edge);display:block}.card .cimg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px;display:block}
 .qs[hidden],.qnav [hidden],.qerr[hidden]{display:none!important}
 .pain{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45;margin:0}.pain .ico{margin-top:2px;color:var(--mag)}
 @media(min-width:901px){.foot .wrap{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr))}}

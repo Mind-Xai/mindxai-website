@@ -17,6 +17,7 @@ def resources(head, top, FOOT, cta):
     form = more2.mini_form('resources', 'Get new checklists by email', 'Occasional emails with new guides and templates. No spam.', 'Send me new guides', '', 'Resources signup')
     return head('Free Checklists & Sample Reports | Mind XAI', 'Free back-office outsourcing checklist, AI automation readiness checklist, fleet AI pilot preparation guide, and sample monthly, daily and weekly reports.', 'resources.html', crumbs([('Home', ''), ('Resources', 'resources.html')])) + top('resources.html') + f'''
 <main id="main"><section class="pagehead band"><div class="wrap"><h1>Free checklists and sample reports</h1><p class="lead">Practical tools you can use today, whether you work with us or not. Sample reports show exactly what our clients receive; the figures in them are sample data.</p></div></section>
+{more2.banner('resources', 'A blank checklist on a clipboard next to a tablet and coffee')}
 <section class="band"><div class="wrap">{doc_cards()}</div></section>
 <section class="band tint"><div class="wrap grid2"><div><h2>Want the next one?</h2><p class="lead" style="margin-top:12px">We add new checklists and templates regularly. Leave your email and we will send them when they are ready.</p></div>{form}</div></section>{cta()}</main>''' + FOOT + '</body></html>'
 

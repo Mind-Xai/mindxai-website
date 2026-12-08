@@ -77,9 +77,9 @@ def bofaq():
 
 # ---- Services detail ----
 SVC_DETAIL = f'''<section class="band tint" id="detail"><div class="wrap"><div class="sec-head"><h2>What each service includes</h2><p class="lead">The detail behind every card above, so you know exactly what you are buying.</p></div>
-<div class="media"><img src="assets/ai-brain.jpg" width="560" height="560" alt="Illustration of an AI brain made of light" loading="lazy"><div><p class="kicker">Business AI automation</p><h3 class="h3big">AI that answers, captures and reports, around the clock</h3><div class="grid2" style="gap:14px;margin-top:14px">
+<div class="media"><img src="assets/ai-whatsapp.jpg" width="1344" height="756" alt="A phone showing an AI chat assistant conversation in a cafe" loading="lazy"><div><p class="kicker">Business AI automation</p><h3 class="h3big">AI that answers, captures and reports, around the clock</h3><div class="grid2" style="gap:14px;margin-top:14px">
 <article class="card svc"><h3>{ic('chat')}WhatsApp &amp; website assistants</h3><ul><li>Answer customer questions 24/7 in English, Arabic, Urdu and other languages</li><li>Take bookings, quote requests and service complaints</li><li>Pass qualified leads to your sales team with full details</li><li>Driver and staff check-ins, delivery and job status updates</li></ul></article>
-<article class="card svc"><h3>{ic('cpu')}Private AI &amp; workflow automation</h3><ul><li>A private AI assistant that runs on your own computer or server, with no outside cloud</li><li>Automatic lead capture and follow-up messages</li><li>Daily reports built from your sheets and systems</li><li>Document reading: data pulled from invoices and forms</li></ul></article></div></div></div>
+<article class="card svc"><img class="cimg" src="assets/ai-private.jpg" width="1344" height="756" alt="A small office computer running a private AI, shown as a glowing brain with a lock" loading="lazy"><h3>{ic('cpu')}Private AI &amp; workflow automation</h3><ul><li>A private AI assistant that runs on your own computer or server, with no outside cloud</li><li>Automatic lead capture and follow-up messages</li><li>Daily reports built from your sheets and systems</li><li>Document reading: data pulled from invoices and forms</li></ul></article></div></div></div>
 <div class="media rev" style="margin-top:28px"><div class="laptop">{open(__import__('os').path.join(__import__('os').path.dirname(__file__),'laptop.svg')).read()}</div><div><p class="kicker">AI websites &amp; business systems</p><h3 class="h3big">Fast websites and simple systems that replace scattered spreadsheets</h3><div class="grid2" style="gap:14px;margin-top:14px">
 <article class="card svc"><h3>{ic('web')}Business websites</h3><ul><li>Professional company websites, live in 7 to 14 days</li><li>SEO set up from day one so customers can find you</li><li>AI chat and lead forms built in, sent to your email or WhatsApp</li></ul></article>
 <article class="card svc"><h3>{ic('dash')}Booking, quotation &amp; dashboard systems</h3><ul><li>Online booking and quotation request systems</li><li>Management dashboards for sales, jobs, fleet or stock</li><li>Built on your data, with training for your team</li></ul></article></div></div></div>
@@ -119,9 +119,9 @@ CSS = '''
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{border:1px solid var(--edge);background:var(--glass);border-radius:999px;padding:7px 14px;font-size:15px}
-.media{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
-.media.rev{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
-.media>img,.media .laptop{width:100%;border-radius:18px;border:1px solid var(--edge)}
+.media{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.media.rev{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+.media>img,.media .laptop{width:100%;border-radius:18px;border:1px solid var(--edge)}.media>img{height:auto;aspect-ratio:16/9;object-fit:cover}
 .media .laptop{background:#f4f1ff;padding:14px}
 .h3big{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin-top:6px}
 .gal{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
@@ -131,7 +131,7 @@ CSS = '''
 .badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .badges .card{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:14px;line-height:1.3}
 .badges img{width:48px;height:48px;flex:none;border-radius:50%}
-.ctl-img{width:100%;height:clamp(160px,22vw,260px);object-fit:cover;border-radius:18px;border:1px solid var(--edge);display:block;margin-bottom:18px}
+.ctl-img{width:100%;height:clamp(180px,28vw,360px);object-fit:cover;border-radius:18px;border:1px solid var(--edge);display:block;margin-bottom:18px}
 
 .steps.steps4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.steps.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.media,.media.rev{grid-template-columns:minmax(0,1fr)}.media>img{max-height:260px;object-fit:cover}.media .laptop{max-width:420px}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:minmax(0,1fr)}}
