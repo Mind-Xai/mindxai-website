@@ -1,7 +1,8 @@
 import os, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from more import *
-import more2
+import more2, more3
+more2.IND+=more3.IND_MORE; more2.GLOSS+=more3.GLOSS_MORE
 D=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(os.path.dirname(D),'site'); os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
 SITE='https://mindxai.org'
@@ -10,24 +11,27 @@ def wa(msg): return WA+'?text='+msg.replace(' ','%20').replace("'",'%27').replac
 NAV=[('index.html','Home'),('services.html','Services & pricing'),('fleet-ai.html','Fleet AI'),('back-office.html','Back-office teams'),('industries.html','Industries'),('about.html','About'),('blog.html','Blog'),('contact.html','Contact')]
 ORG={"@context":"https://schema.org","@type":"Organization","name":"Mind XAI LLC","url":SITE,"logo":SITE+"/assets/logo.png","email":"founder@mindxai.org","telephone":"+92 311 8530321","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"founder":{"@type":"Person","name":"Wajahat Ali Khan"},"sameAs":["https://www.linkedin.com/company/mind-xai","https://x.com/Mind_X_Ai","https://www.instagram.com/Mind_X_Ai"]}
 
+def ogimg(page):
+    n='og-'+page.replace('.html','')+'.jpg'
+    return n if os.path.exists(os.path.join(D,'assets',n)) else 'og.jpg'
 def head(title,desc,page,extra=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{SITE}/{'' if page=='index.html' else page}">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}/{'' if page=='index.html' else page}"><meta property="og:image" content="{SITE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og.jpg"><meta name="theme-color" content="#07080d">
+<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}/{'' if page=='index.html' else page}"><meta property="og:image" content="{SITE}/assets/{ogimg(page)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/{ogimg(page)}"><meta name="theme-color" content="#07080d">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{json.dumps(ORG)}</script>{extra}</head><body><div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'''
 
 def top(page):
     links=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==page else ""}>{t}</a>' for h,t in NAV)
-    return f'''<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.png" alt="Mind XAI logo">Mind XAI</a><nav class="nav" aria-label="Main">{links}</nav></div></header>'''
+    return f'''<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.png" alt="Mind XAI logo">Mind XAI</a><nav class="nav" aria-label="Main">{links}</nav></div></header>'''
 
 FOOT=f'''<footer class="foot band"><div class="wrap"><div><b>Mind XAI LLC</b><p>Back-office teams, AI automation, websites and apps for growing businesses worldwide, and offline on-vehicle AI for logistics fleets.</p><p style="margin-top:12px">Islamabad, Pakistan · Delaware, USA</p>'''+more2.news_form()+f'''</div>
 <div><b>Services</b><a href="services.html#call">AI Strategy Call</a><a href="services.html#automation">Business AI Automation</a><a href="services.html#web">AI Websites &amp; Apps</a><a href="fleet-ai.html">Fleet AI Pilot</a><a href="back-office.html">Offshore Back-Office Teams</a></div>
-<div><b>Resources</b><a href="industries.html">Industries</a><a href="calculator.html">Savings calculator</a><a href="compare.html">Compare options</a><a href="how-we-work.html">How we work</a><a href="security.html">Security</a><a href="glossary.html">Glossary</a><a href="blog.html">Blog</a></div>
+<div><b>Resources</b><a href="industries.html">Industries</a><a href="calculator.html">Savings calculator</a><a href="compare.html">Compare options</a><a href="how-we-work.html">How we work</a><a href="security.html">Security</a><a href="resources.html">Free checklists</a><a href="glossary.html">Glossary</a><a href="blog.html">Blog</a></div>
 <div><b>Company</b><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
 <div><b>Contact</b><a href="{WA}">WhatsApp +92 311 8530321</a><a href="mailto:founder@mindxai.org">founder@mindxai.org</a><a href="https://www.linkedin.com/company/mind-xai">LinkedIn</a><a href="https://x.com/Mind_X_Ai">X / Twitter</a></div>
 <small>© 2026 Mind XAI LLC. All rights reserved. Mind XAI LLC is a Delaware limited liability company operating from Islamabad, Pakistan.</small></div></footer>
-<a class="wa" href="{WA}?text=Hi%20Mind%20XAI" aria-label="Chat on WhatsApp">WhatsApp</a>'''
+<a class="wa" href="{WA}?text=Hi%20Mind%20XAI" aria-label="Chat on WhatsApp">WhatsApp</a>'''+more3.POPUP
 
 def cta(t='Tell us what you want to improve',s='Send a message on WhatsApp. You get a reply, a clear scope and a fixed price before any work starts.'):
     return f'''<section class="cta band"><div class="wrap"><div><h2>{t}</h2><p>{s}</p></div><div class="btns"><a class="btn hv" href="{wa("Hi Mind XAI, I would like to discuss a project")}">Chat on WhatsApp</a><a class="btn ghost" href="contact.html">Send a brief</a></div></div></section>'''
@@ -129,7 +133,7 @@ pages['fleet-ai.html']=(head('Fleet AI & S-Node | Offline AI for Trucks | Mind X
 {more2.WAITLIST}
 {cta('Run S-Node on your routes','Tell us your fleet size, routes and the problem you want solved.')}</main>'''+FOOT+THREE+'</body></html>')
 
-pages['about.html']=(head('About Mind XAI | Founder Wajahat Ali Khan','Mind XAI LLC is an AI studio founded in 2026 by Wajahat Ali Khan, with a background in fleet procurement, truck trading and property in the UAE and Pakistan.','about.html')+top('about.html')+'''
+pages['about.html']=(head('About Mind XAI | Founder Wajahat Ali Khan','Mind XAI LLC is an AI studio founded in 2026 by Wajahat Ali Khan, with a background in fleet procurement, truck trading and property in the UAE and Pakistan.','about.html',more3.person_ld(SITE))+top('about.html')+'''
 <main><section class="pagehead band"><div class="wrap"><h1>Built by people who have run vehicles, not just code</h1><p class="lead">Mind XAI LLC was founded in January 2026 to bring practical, private AI to businesses and fleets that the big cloud platforms do not serve well.</p></div></section>
 <section class="band"><div class="wrap grid2"><figure class="founder"><img src="assets/founder.jpg" width="720" height="900" alt="Wajahat Ali Khan, founder and CEO of Mind XAI" loading="lazy"><figcaption><b>Wajahat Ali Khan</b><span>Founder &amp; CEO, Mind XAI LLC</span></figcaption></figure><div style="display:grid;gap:14px;align-content:start"><h2>Our story</h2><div style="display:grid;gap:14px;color:var(--mut);font-size:17px"><p>Our founder spent years buying fleet parts for a UAE transport operator and trading buses and trucks. He saw fleet tools stop working on desert and mountain routes, and companies uneasy about sending vehicle video to foreign servers.</p><p>Mind XAI does three things: dedicated back-office teams that take paperwork off a company's desk, practical AI systems for growing businesses, and S-Node, an on-board AI unit for fleets, now in prototype.</p><p>We are a small team. You speak directly to the person who builds your system.</p></div></div></section>
 <section class="band tint"><div class="wrap"><h2 style="margin-bottom:28px">Team</h2><div class="grid2">
@@ -210,7 +214,7 @@ POSTS=[
 ]
 def blogpage(slug,title,desc,tag,body):
     ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BlogPosting","headline":title,"description":desc,"datePublished":"2026-12-04","author":{"@type":"Person","name":"Wajahat Ali Khan"},"publisher":{"@type":"Organization","name":"Mind XAI LLC","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.png"}},"mainEntityOfPage":SITE+"/blog-"+slug})+'</script>'
-    return head(title+' | Mind XAI',desc,'blog-'+slug,ld)+top('blog.html')+f'<main><section class="pagehead band"><div class="wrap"><p class="kicker">{tag} · 4 December 2026 · Wajahat Ali Khan</p><h1>{title}</h1><p class="lead">{desc}</p></div></section><section class="band"><div class="wrap legal glass article">{body}</div></section>'+cta()+'</main>'+FOOT+'</body></html>'
+    return head(title+' | Mind XAI',desc,'blog-'+slug,ld)+top('blog.html')+f'<main><section class="pagehead band"><div class="wrap"><p class="kicker">{tag} · 4 December 2026 · Wajahat Ali Khan</p><h1>{title}</h1><p class="lead">{desc}</p></div></section><section class="band"><div class="wrap legal glass article">{body}<div class="inline-news">{more2.news_form('nl-a')}</div></div></section>'+cta()+'</main>'+FOOT+'</body></html>'
 for slug,title,desc,tag,body in POSTS:
     pages['blog-'+slug]=blogpage(slug,title,desc,tag,body)
 pages['blog.html']=head('Blog | AI for Business and Fleets | Mind XAI','Practical guides on business AI automation, WhatsApp assistants, offline fleet AI and driver safety from Mind XAI.','blog.html')+top('blog.html')+'<main><section class="pagehead band"><div class="wrap"><h1>Guides</h1><p class="lead">Practical notes on business AI and fleet safety. No hype.</p></div></section><section class="band"><div class="wrap grid3">'+''.join(f'<a class="card post" href="blog-{s}"><span class="tag2">{tg}</span><h3>{t}</h3><p class="note">{d}</p><span class="more">Read guide →</span></a>' for s,t,d,tg,b in POSTS)+'</div></section>'+cta()+'</main>'+FOOT+'</body></html>'
@@ -223,13 +227,15 @@ pages['compare.html']=more2.compare(*A)
 pages['glossary.html']=more2.glossary(*A)
 pages['how-we-work.html']=more2.how(*A)
 pages['security.html']=more2.security(*A)
+pages['resources.html']=more3.resources(*A)
+pages['downloads.html']=more3.downloads(head,top,FOOT)
 for name,src in pages.items():
-    open(os.path.join(OUT,name),'w').write(src)
+    open(os.path.join(OUT,name),'w').write(src.replace('<main>','<main id="main">',1))
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if p=="index.html" else p}</loc><lastmod>2026-12-08</lastmod></url>' for p in [q for q in pages if q!='thank-you.html'])+'</urlset>\n')
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if p=="index.html" else p}</loc><lastmod>2026-12-08</lastmod></url>' for p in [q for q in pages if q not in ('thank-you.html','downloads.html')])+'</urlset>\n')
 import shutil
-for f in os.listdir(os.path.join(D,'assets')): shutil.copy(os.path.join(D,'assets',f),os.path.join(OUT,'assets',f))
-open(os.path.join(OUT,'assets','style.css'),'a').write(CSS+more2.CSS2)
-open(os.path.join(OUT,'404.html'),'w').write(head('Page not found | Mind XAI','This page does not exist. Go back to Mind XAI.','404.html').replace('<link rel="canonical" href="https://mindxai.org/404.html">','<meta name="robots" content="noindex">').replace('href="assets/','href="/assets/').replace('href="site.webmanifest"','href="/site.webmanifest"')+top('').replace('href="','href="/').replace('src="assets','src="/assets')+'<main><section class="pagehead band"><div class="wrap"><p class="kicker">Error 404 · no signal here</p><h1>This road has no signal.</h1><p class="lead">The page you wanted does not exist or has moved. Our AI keeps working offline, but this link does not.</p><div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn hv" href="/">Back to home</a><a class="btn ghost" href="/services.html">See services</a><a class="btn ghost" href="https://wa.me/923118530321?text=Hi%20Mind%20XAI">WhatsApp us</a></div></div></section></main>'+FOOT.replace('href="services','href="/services').replace('href="fleet','href="/fleet').replace('href="about','href="/about').replace('href="contact','href="/contact').replace('href="privacy','href="/privacy').replace('href="terms','href="/terms')+'</body></html>')
+shutil.copytree(os.path.join(D,'assets'),os.path.join(OUT,'assets'),dirs_exist_ok=True)
+open(os.path.join(OUT,'assets','style.css'),'a').write(CSS+more2.CSS2+more3.CSS3)
+open(os.path.join(OUT,'404.html'),'w').write(head('Page not found | Mind XAI','This page does not exist. Go back to Mind XAI.','404.html').replace('<link rel="canonical" href="https://mindxai.org/404.html">','<meta name="robots" content="noindex">').replace('href="assets/','href="/assets/').replace('href="site.webmanifest"','href="/site.webmanifest"')+top('').replace('href="','href="/').replace('src="assets','src="/assets')+'<main><section class="pagehead band"><div class="wrap"><p class="kicker">Error 404 · no signal here</p><h1>This road has no signal.</h1><p class="lead">The page you wanted does not exist or has moved. Our AI keeps working offline, but this link does not.</p><div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn hv" href="/">Back to home</a><a class="btn ghost" href="/services.html">See services</a><a class="btn ghost" href="/calculator.html">Savings calculator</a><a class="btn ghost" href="/industries.html">Industries</a><a class="btn ghost" href="https://wa.me/923118530321?text=Hi%20Mind%20XAI">WhatsApp us</a></div></div></section></main>'+FOOT.replace('href="services','href="/services').replace('href="fleet','href="/fleet').replace('href="about','href="/about').replace('href="contact','href="/contact').replace('href="privacy','href="/privacy').replace('href="terms','href="/terms')+'</body></html>')
 open(os.path.join(OUT,'site.webmanifest'),'w').write(json.dumps({"name":"Mind XAI","short_name":"Mind XAI","start_url":"/","display":"standalone","background_color":"#07080d","theme_color":"#07080d","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}]}))
 print('ok',list(pages))

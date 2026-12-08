@@ -248,3 +248,15 @@ form.lead-form{display:grid;gap:14px;padding:24px}
 .cmp4{min-width:820px}.cmp4 td:last-child{color:var(--teal)}
 @media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:1fr auto}.bars i{grid-column:1/-1;order:3}.cmp4{min-width:0}}
+
+/* --- added: batch 3 --- */
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#000;padding:8px 14px;border-radius:8px}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.xpop{position:fixed;inset:0;z-index:90;background:rgba(5,6,12,.72);display:grid;place-items:center;padding:16px}.xpop[hidden]{display:none!important}
+.xpop-in{max-width:520px;width:100%;padding:28px;border-radius:22px;position:relative;background:rgba(18,20,34,.96)}
+.xpop-in h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:6px 0 10px}.xpop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.xpop input{flex:1 1 220px;min-height:46px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);padding:0 12px;font:inherit}
+.xpop-x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:6px}
+.nda{display:flex!important;gap:10px;align-items:flex-start;font-weight:400}.nda input{width:18px;height:18px;margin-top:3px;flex:none}
+.inline-news{margin:28px 0 6px;padding:18px;border:1px solid var(--edge);border-radius:16px;background:var(--glass)}
+@media print{.aurora,.top,.foot,.wa,.cta,.xpop,.btn,.lead-form{display:none!important}body{background:#fff;color:#000}.glass,.card{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;color:#000}.lead,.note,.cmp td{color:#333!important}.gt{color:#000;-webkit-text-fill-color:#000}.calc-out .big{color:#000;-webkit-text-fill-color:#000}}

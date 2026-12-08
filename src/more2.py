@@ -5,7 +5,7 @@ SITE = 'https://mindxai.org'
 def ic(n): return svg(n, 'ico')
 
 # ---------- Shared form (all Netlify forms use name="contact" with the same fields, so one email notification covers all) ----------
-ALLF = ['name', 'email', 'company', 'phone', 'country', 'service', 'size', 'timeline', 'budget', 'source', 'message']
+ALLF = ['name', 'email', 'company', 'phone', 'country', 'service', 'size', 'timeline', 'budget', 'nda', 'source', 'message']
 def hidden_rest(used, src):
     o = f'<input type="hidden" name="form-name" value="contact"><input type="hidden" name="source" value="{src}">'
     for f in ALLF:
@@ -21,8 +21,8 @@ def mini_form(src, title, sub, btn, extra_field='', msg_default=''):
 <label>Your name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label>{ef}
 <input type="hidden" name="message" value="{msg_default}"><button class="btn hv" type="submit">{btn}</button></form>'''
 
-def news_form():
-    return f'''<form class="news" name="contact" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">{hidden_rest(['email', 'message'], 'newsletter')}<input type="hidden" name="message" value="Newsletter signup"><label for="nl-e"><b>Practical notes on AI and back-office work</b><span class="note">Occasional emails, no spam. Unsubscribe anytime.</span></label><div class="row"><input id="nl-e" name="email" type="email" required placeholder="you@company.com" autocomplete="email"><button class="btn sign" type="submit">Subscribe</button></div></form>'''
+def news_form(fid='nl-e'):
+    return f'''<form class="news" name="contact" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">{hidden_rest(['email', 'message'], 'newsletter')}<input type="hidden" name="message" value="Newsletter signup"><label for="{fid}"><b>Practical notes on AI and back-office work</b><span class="note">Occasional emails, no spam. Unsubscribe anytime.</span></label><div class="row"><input id="{fid}" name="email" type="email" required placeholder="you@company.com" autocomplete="email"><button class="btn sign" type="submit">Subscribe</button></div></form>'''
 
 def quote_form():
     svc = ['Back-office team', 'Business AI automation', 'Website or app', 'Fleet AI pilot (S-Node)', 'AI strategy call', 'Not sure yet']
@@ -37,7 +37,7 @@ def quote_form():
 <fieldset class="qs" data-s="2" hidden><legend>How big is your company?</legend>{radios('size', size)}</fieldset>
 <fieldset class="qs" data-s="3" hidden><legend>When do you want to start, and what budget do you have in mind?</legend>{radios('timeline', tl)}<p class="note" style="margin:12px 0 6px">Budget</p>{radios('budget', bud)}</fieldset>
 <fieldset class="qs" data-s="4" hidden><legend>Where should we send the quote?</legend>
-<label>Your name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label><label>Country<input name="country" autocomplete="country-name"></label><label>Phone or WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label><label>Anything else we should know?<textarea name="message"></textarea></label></fieldset>
+<label>Your name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label><label>Country<input name="country" autocomplete="country-name"></label><label>Phone or WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label><label>Anything else we should know?<textarea name="message"></textarea></label><label class="nda"><input type="checkbox" name="nda" value="Yes, send an NDA first"><span>Send me an NDA to sign before we discuss details</span></label></fieldset>
 <p class="qerr note" id="qerr" hidden>Please choose an option to continue.</p>
 <div class="qnav"><button class="btn ghost" type="button" id="qback" hidden>Back</button><button class="btn hv" type="button" id="qnext">Next</button><button class="btn hv" type="submit" id="qsend" hidden>Send and get my quote</button></div>
 <p class="note">It goes straight to our founder's inbox. We reply within one business day, and we are happy to sign your NDA before you share details.</p></form>
