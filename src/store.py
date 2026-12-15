@@ -1,6 +1,6 @@
 # Digital products sold through Gumroad (seller: mindxfounder). Prices must match Gumroad.
 GUMROAD_USER='mindxfounder'
-LIVE=False  # set True once the Gumroad products are published
+LIVE=True  # Gumroad products published 15 Dec 2026
 GUM={'fleet-profit-tracker':'znwqig','fleet-maintenance-fuel-log':'ogtcwx','load-invoice-tracker':'deyjhp','insurance-coi-tracker':'ejvsig','freight-paperwork-101':'cebnxk','fleet-procurement-playbook':'dqiauk','fleet-owner-toolkit':'vxyrly'}
 import json, html
 PRODUCTS = [
