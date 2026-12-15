@@ -245,6 +245,11 @@ html.fx-lock{overflow:hidden}
 @keyframes gtShift{to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.fx-rv{opacity:1;transform:none;transition:none}.marq-track,.gt,.fx-status i{animation:none}.top{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media print{.fx-progress,.fx-top,.fx-search,.fx-burger,.fx-pal,.marq{display:none!important}}
+.trk{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+.trk th,.trk td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--edge)}
+.trk th{color:var(--mut);font-weight:600;font-size:13.5px}
+.st{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px Inter,sans-serif}
+.st-profit{background:rgba(180,242,74,.16);color:var(--lime)}.st-watch{background:rgba(255,196,0,.16);color:#ffc400}.st-losing{background:rgba(255,80,100,.16);color:#ff6b7d}
 
 /* --- added: detail sections --- */
 .ico{width:22px;height:22px;flex:none;color:var(--teal);vertical-align:-4px;margin-right:10px}
