@@ -41,11 +41,14 @@ SERV=[('call','AI Strategy Call','$49','/ 1 hour',['Review of your business and 
 ('automation','Business AI Automation','from $199','',['WhatsApp and website chat assistants that answer customers 24/7','Private AI assistant that runs on your own computer, no cloud','Automatic lead capture, follow-ups and daily reports'],'Get a quote','Hi, I am interested in Business AI Automation',True),
 ('web','AI Websites & Apps','from $299','',['Fast business websites with SEO set up from day one','Booking, quote and dashboard systems','Mobile-first, with AI chat and lead forms built in'],'Get a quote','Hi, I would like a website or app',False),
 ('fleet','Fleet AI Pilot','from $1,500','/ 60 days',['For trucking, bus and logistics companies','On-vehicle AI: fatigue, harsh driving, faults and fuel','Keeps working with no signal; data stays with you'],'Apply for a pilot','Hi, I would like to discuss a Fleet AI Pilot',False)]
+PAY={'call':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxfounder.gumroad.com/l/yhapm">Pay $49 online &amp; book</a>',
+'automation':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxfounder.gumroad.com/l/npytrj">Pay $199 online · WhatsApp AI</a>',
+'web':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxfounder.gumroad.com/l/eszzfu">Pay $299 online · 5-page site</a>'}
 def cards():
     o=''
     for i,t,p,u,li,b,m,f in SERV:
         lis=''.join(f'<li>{x}</li>' for x in li)
-        o+=f'''<article class="card{' feat' if f else ''}" id="{i}">{'<span class="tag">Most requested</span>' if f else ''}<h3>{t.replace('&','&amp;')}</h3><div class="price">{p} <small>{u}</small></div><ul>{lis}</ul><a class="btn {'hv' if f else 'sign'}" href="{wa(m)}">{b}</a></article>'''
+        o+=f'''<article class="card{' feat' if f else ''}" id="{i}">{'<span class="tag">Most requested</span>' if f else ''}<h3>{t.replace('&','&amp;')}</h3><div class="price">{p} <small>{u}</small></div><ul>{lis}</ul><a class="btn {'hv' if f else 'sign'}" href="{wa(m)}">{b}</a>{PAY.get(i,'')}</article>'''
     return o
 
 STAGE='''<div class="stage" id="stage"><div class="hud"><div class="panel" aria-live="polite"><b id="f-id">PK-TRK 01</b><div>Speed <span id="f-spd">80 km/h</span> · Fuel <span id="f-fuel">62%</span> · Engine <span id="f-temp">88°C</span></div><div class="sig"><span class="dot" id="f-dot"></span><span id="f-sig">Cloud link: online</span></div></div><div class="panel"><b>S-Node event log</b><ul class="log" id="fleet-log"></ul></div></div>
@@ -98,16 +101,16 @@ pages['index.html']=(head('Mind XAI | AI Automation, Websites & Offline Fleet AI
 {INDSEC}
 <section class="band tint"><div class="wrap"><div class="sec-head"><h2>How a project runs</h2><p class="lead">No long contracts and no surprises. You talk to the person who builds your system.</p></div>{STEPS}</div></section>
 <section class="band"><div class="wrap grid2"><div><h2>Questions people ask first</h2><p class="lead" style="margin-top:14px">Still unsure? Send a WhatsApp message and ask anything.</p></div>{faq()}</div></section>
-{cta()}</main>'''+FOOT+WTHREE+'</body></html>')
+{cta()}</main>'''+FOOT+WTHREE+store.GUMJS+'</body></html>')
 
 pages['services.html']=(head('Services & Pricing | Mind XAI','Prices for AI strategy calls, business AI automation, AI websites and apps, and fleet AI pilots from Mind XAI.','services.html')+top('services.html')+f'''
 <main><section class="pagehead band"><div class="wrap"><h1>Services and pricing</h1><p class="lead">Clear starting prices. A fixed quote after a short call. You approve before any work starts.</p></div></section>
-<section class="band"><div class="wrap"><div class="grid4">{cards()}</div><p class="note" style="margin-top:16px">Prices in USD. 50% to start, 50% on delivery. Local pricing available for Pakistan.</p></div></section>
+<section class="band"><div class="wrap"><div class="grid4">{cards()}</div><p class="note" style="margin-top:16px">Prices in USD. Custom projects: 50% to start, 50% on delivery. Fixed starter packages can be paid online in full through Gumroad, with a full refund if we have not started work. Local pricing available for Pakistan.</p></div></section>
 {SVC_DETAIL}
 {BOBAND}
 <section class="band"><div class="wrap grid2"><div><h2>What every project includes</h2></div><ul style="margin:0;padding-left:20px;color:var(--mut);font-size:17px"><li>One point of contact on WhatsApp from start to finish</li><li>Mobile-friendly design and basic SEO setup</li><li>Training video or session for your team</li><li>30 days of free fixes after launch</li><li>Your code, content and data belong to you</li></ul></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2><p class="lead">From first message to launch.</p></div>{STEPS}</div></section>
-{cta('Not sure which service fits?','Book the $49 strategy call. If you then hire us for a project, the call fee is deducted from the price.')}</main>'''+FOOT+'</body></html>')
+{cta('Not sure which service fits?','Book the $49 strategy call. If you then hire us for a project, the call fee is deducted from the price.')}</main>'''+FOOT+store.GUMJS+'</body></html>')
 
 pages['back-office.html']=(head('Back-Office Teams: Data Entry, Invoicing, HR & Payroll | Mind XAI','Dedicated, AI-assisted back-office teams for data entry, invoicing, quotations, statements, procurement, HR and payroll, compliance and reports. One secure platform, every entry recorded. 2-week pilot.','back-office.html',more2.ld({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in BOFAQ]})+more2.ld({'@context':'https://schema.org','@type':'Service','name':'Back-office teams','serviceType':'Back-office outsourcing','provider':{'@type':'Organization','name':'Mind XAI LLC','url':SITE},'areaServed':'Worldwide','offers':{'@type':'Offer','price':'899','priceCurrency':'USD','description':'Dedicated full-time team member, per month, starting price'}}))+top('back-office.html')+f"""
 <main><section class="pagehead band"><div class="wrap"><p class="kicker">For logistics, transport, insurance, property, construction and trading companies</p><h1>Your back office, <span class="gt">without the overhead</span></h1><p class="lead">The work you would spend thousands on in-house, our team does faster, often for around half the cost. From HR to invoicing, every task runs on one secure platform where access is controlled and every entry is recorded. You get a US contract, USD invoicing and one manager on WhatsApp.</p><div class="chips" style="margin-top:20px"><span>Daily report</span><span>One manager on WhatsApp</span><span>Human check on every task</span><span>NDA as standard</span></div><div class="btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn hv" href="{wa("Hi, I would like to start a back-office pilot")}">Start a 2-week pilot</a><a class="btn ghost" href="contact.html">Send a brief</a></div></div></section>
