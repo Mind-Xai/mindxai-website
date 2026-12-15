@@ -4,7 +4,7 @@ LIVE=False  # set True once the Gumroad products are published
 GUM={'fleet-profit-tracker':'znwqig','fleet-maintenance-fuel-log':'ogtcwx','load-invoice-tracker':'deyjhp','insurance-coi-tracker':'ejvsig','freight-paperwork-101':'cebnxk','fleet-procurement-playbook':'dqiauk','fleet-owner-toolkit':'vxyrly'}
 import json, html
 PRODUCTS = [
-  dict(slug='fleet-profit-tracker', name='Fleet Profit Tracker', price=29, kind='Excel template', page_exists=True,
+  dict(slug='fleet-profit-tracker', name='Fleet Profit Tracker', price=29, kind='Excel template', page_exists=True, fmt='.xlsx (Excel, LibreOffice, Google Sheets)',
        short='See which cars make money each month after platform fees, repairs, insurance and loan payments.'),
   dict(slug='fleet-maintenance-fuel-log', name='Fleet Maintenance & Fuel Log', price=19, kind='Excel template',
        short='Fuel cost, MPG, maintenance spend, cost per mile and the next service due for every vehicle.',
