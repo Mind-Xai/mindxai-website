@@ -85,7 +85,7 @@
     ['Security', 'security.html', 'data privacy nda'], ['Free checklists', 'resources.html', 'download guide'],
     ['Glossary', 'glossary.html', 'terms words'], ['Blog', 'blog.html', 'guides articles'], ['About & founder', 'about.html', 'team story wajahat'],
     ['Contact & project brief', 'contact.html', 'email form quote'], ['Chat on WhatsApp', 'https://wa.me/923118530321?text=Hi%20Mind%20XAI', 'message call'],
-    ['Book a $49 strategy call', 'services.html#call', 'consult meeting'], ['Fleet Profit Tracker ($29)', 'fleet-profit-tracker.html', 'product buy excel template store'], ['Refund policy', 'refund-policy.html', 'money back'], ['Privacy policy', 'privacy.html', 'gdpr'], ['Terms of service', 'terms.html', 'legal']
+    ['Book a $49 strategy call', 'services.html#call', 'consult meeting'], ['Products & templates', 'products.html', 'store buy excel template course certificate'], ['Fleet Profit Tracker ($29)', 'fleet-profit-tracker.html', 'product buy excel template'], ['Load & Invoice Tracker ($24)', 'load-invoice-tracker.html', 'invoice pod factoring template'], ['Freight Paperwork 101 course ($19)', 'freight-paperwork-101.html', 'course certificate bol pod training'], ['Fleet Procurement Playbook ($29)', 'fleet-procurement-playbook.html', 'purchasing quotes guide'], ['Refund policy', 'refund-policy.html', 'money back'], ['Privacy policy', 'privacy.html', 'gdpr'], ['Terms of service', 'terms.html', 'legal']
   ];
   var pal = null, inp, list, act = 0, shown = [];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

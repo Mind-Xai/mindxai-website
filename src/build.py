@@ -2,14 +2,14 @@ import os, json, html, sys, time
 VER=str(int(time.time()))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from more import *
-import more2, more3
+import more2, more3, store
 more2.IND+=more3.IND_MORE; more2.GLOSS+=more3.GLOSS_MORE
 D=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(os.path.dirname(D),'site'); os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
 SITE='https://mindxai.org'
 WA='https://wa.me/923118530321'
 def wa(msg): return WA+'?text='+msg.replace(' ','%20').replace("'",'%27').replace(',','%2C')
-NAV=[('index.html','Home'),('services.html','Services & pricing'),('fleet-ai.html','Fleet AI'),('back-office.html','Back-office teams'),('industries.html','Industries'),('about.html','About'),('fleet-profit-tracker.html','Products'),('blog.html','Blog'),('contact.html','Contact')]
+NAV=[('index.html','Home'),('services.html','Services & pricing'),('fleet-ai.html','Fleet AI'),('back-office.html','Back-office teams'),('industries.html','Industries'),('about.html','About'),('products.html','Products'),('blog.html','Blog'),('contact.html','Contact')]
 ORG={"@context":"https://schema.org","@type":"Organization","name":"Mind XAI LLC","url":SITE,"logo":SITE+"/assets/logo.png","email":"founder@mindxai.org","telephone":"+92 311 8530321","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"founder":{"@type":"Person","name":"Wajahat Ali Khan"},"sameAs":["https://www.linkedin.com/company/mind-xai","https://x.com/Mind_X_Ai","https://www.instagram.com/Mind_X_Ai"]}
 
 def ogimg(page):
@@ -29,7 +29,7 @@ def top(page):
 FOOT=f'''<footer class="foot band"><div class="wrap"><div><b>Mind XAI LLC</b><p>Back-office teams, AI automation, websites and apps for growing businesses worldwide, and offline on-vehicle AI for logistics fleets.</p><p style="margin-top:12px">Islamabad, Pakistan · Delaware, USA</p>'''+more2.news_form()+f'''</div>
 <div><b>Services</b><a href="services.html#call">AI Strategy Call</a><a href="services.html#automation">Business AI Automation</a><a href="services.html#web">AI Websites &amp; Apps</a><a href="fleet-ai.html">Fleet AI Pilot</a><a href="back-office.html">Offshore Back-Office Teams</a></div>
 <div><b>Resources</b><a href="industries.html">Industries</a><a href="calculator.html">Savings calculator</a><a href="compare.html">Compare options</a><a href="how-we-work.html">How we work</a><a href="security.html">Security</a><a href="resources.html">Free checklists</a><a href="glossary.html">Glossary</a><a href="blog.html">Blog</a></div>
-<div><b>Company</b><a href="about.html">About</a><a href="contact.html">Contact</a><a href="fleet-profit-tracker.html">Products</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="refund-policy.html">Refund Policy</a></div>
+<div><b>Company</b><a href="about.html">About</a><a href="contact.html">Contact</a><a href="products.html">Products</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="refund-policy.html">Refund Policy</a></div>
 <div><b>Contact</b><a href="{WA}">WhatsApp +92 311 8530321</a><a href="mailto:founder@mindxai.org">founder@mindxai.org</a><a href="https://www.linkedin.com/company/mind-xai">LinkedIn</a><a href="https://x.com/Mind_X_Ai">X / Twitter</a></div>
 <small>© 2026 Mind XAI LLC. All rights reserved. Mind XAI LLC is a Delaware limited liability company operating from Islamabad, Pakistan.</small></div></footer>
 <a class="wa" href="{WA}?text=Hi%20Mind%20XAI" aria-label="Chat on WhatsApp">WhatsApp</a>'''+more3.POPUP
@@ -207,6 +207,11 @@ pages['fleet-profit-tracker.html']=(head('Fleet Profit Tracker, Excel template f
 <p class="note" style="margin-top:10px">Example rows from the template. Net profit is after platform fees, running costs (cleaning, fuel, repairs) and fixed costs (loan or lease, insurance, tracker).</p></div></section>
 <section class="band"><div class="wrap grid2"><div><h2>What's included</h2><ul><li><b>Fleet sheet:</b> list each car once with its monthly loan or lease, insurance and tracker costs.</li><li><b>Monthly log:</b> one row per car per month for trip days, revenue, platform fees, cleaning, fuel or charging, repairs and days off-road. Room for 500 rows.</li><li><b>Profit by Car:</b> net profit, profit per trip day, utilization and days off-road for every car, with PROFIT, WATCH or LOSING status against your own target.</li><li><b>How-to sheet:</b> three steps, with input cells marked in blue on yellow.</li><li>Formulas only, no macros. Edit it however you like.</li></ul></div>
 <div><h2>Who it is for</h2><p>Owners renting cars on platforms such as Turo or running their own small rental or delivery fleet, from 2 to 60 vehicles, who want a clear monthly answer to "is this car worth keeping?"</p><h2>How you get it</h2><p>Pay once. You get a download link by email straight away. Use it for your own business on all your computers.</p><h2>Questions</h2><p>Email founder@mindxai.org or WhatsApp +92 311 8530321. Read our <a href="terms.html">Terms</a>, <a href="refund-policy.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p></div></div></section></main>'''+FOOT+'</body></html>')
+
+pages['products.html']=store.store(head,top,FOOT)
+for _p in store.PRODUCTS:
+    if not _p.get('page_exists'): pages[_p['slug']+'.html']=store.page(_p,head,top,FOOT)
+pages['fleet-profit-tracker.html']=pages['fleet-profit-tracker.html'].replace('Read our <a href="terms.html">Terms</a>','See <a href="products.html">all products</a>. Read our <a href="terms.html">Terms</a>')
 
 # ---------- Blog ----------
 POSTS=[
