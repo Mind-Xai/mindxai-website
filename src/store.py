@@ -1,4 +1,7 @@
-# Digital products sold through Paddle (Merchant of Record). Prices must match the Paddle catalog.
+# Digital products sold through Gumroad (seller: mindxfounder). Prices must match Gumroad.
+GUMROAD_USER='mindxfounder'
+LIVE=False  # set True once the Gumroad products are published
+GUM={'fleet-profit-tracker':'znwqig','fleet-maintenance-fuel-log':'ogtcwx','load-invoice-tracker':'deyjhp','insurance-coi-tracker':'ejvsig','freight-paperwork-101':'cebnxk','fleet-procurement-playbook':'dqiauk','fleet-owner-toolkit':'vxyrly'}
 import json, html
 PRODUCTS = [
   dict(slug='fleet-profit-tracker', name='Fleet Profit Tracker', price=29, kind='Excel template', page_exists=True,
@@ -47,7 +50,7 @@ PRODUCTS = [
        fmt='PDF + .xlsx'),
   dict(slug='fleet-owner-toolkit', name='Fleet Owner Toolkit (all 6 products)', price=79, kind='Bundle',
        short='All six products in one download: four Excel templates, the Freight Paperwork 101 course and the Procurement Playbook.',
-       lead='Everything above in one purchase: track profit per vehicle, fuel and maintenance, loads and invoices, and insurance certificates, plus the course and the procurement playbook. Bought separately: $135.',
+       lead='Six products in one purchase: track profit per vehicle, fuel and maintenance, loads and invoices, and insurance certificates, plus the course and the procurement playbook. Bought separately: $135.',
        who='Small fleet and trucking business owners who want their numbers and paperwork in order in one go.',
        incl=['Fleet Profit Tracker (Excel)','Fleet Maintenance &amp; Fuel Log (Excel)','Load &amp; Invoice Tracker (Excel)','Insurance COI Tracker (Excel)','Freight Paperwork 101 mini-course with quiz and certificate (PDF)','Fleet Procurement Playbook + Vendor Quote Comparison (PDF + Excel)'],
        cols=['Product','Bought alone'],
@@ -61,8 +64,15 @@ def table(p):
     h=''.join(f'<th>{c}</th>' for c in p['cols']); b=''.join('<tr>'+''.join(f'<td>{cell(v)}</td>' for v in r)+'</tr>' for r in p['rows'])
     return f'<div style="overflow-x:auto" class="glass"><table class="trk"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 def buybox(p):
+    return _buybox(p)
+def buybtn(p,subj):
+    if LIVE:
+        return f'<a class="btn hv gumroad-button" href="https://{GUMROAD_USER}.gumroad.com/l/{GUM[p["slug"]]}?wanted=true" data-gumroad-overlay-checkout="true">Buy now · ${p["price"]}</a><p class="note" style="margin-top:12px">Secure checkout by Gumroad: card, PayPal, Apple Pay or Google Pay. You get the download link by email straight away.</p>'
+    return f'<a class="btn hv" href="mailto:founder@mindxai.org?subject={subj}%20order">Buy now · ${p["price"]}</a><p class="note" style="margin-top:12px">Card checkout is being set up. Until it is live, email founder@mindxai.org to order.</p>'
+def _buybox(p):
     subj=p['name'].replace('&','and').replace(' ','%20')
-    return f'''<div class="card" style="margin-top:22px;max-width:520px"><p style="margin:0;font:700 44px 'Space Grotesk',sans-serif">${p['price']} <span style="font:500 16px Inter,sans-serif;color:var(--mut)">USD · one-time payment</span></p><p class="note" style="margin:6px 0 16px">Format: {p['fmt']}. Instant download after payment. Taxes calculated at checkout. 14-day money-back guarantee.</p><a class="btn hv" href="mailto:founder@mindxai.org?subject={subj}%20order">Buy now · ${p['price']}</a><p class="note" style="margin-top:12px">Secure card checkout by Paddle is being set up. Until it is live, email founder@mindxai.org to order.</p></div>'''
+    return f'''<div class="card" style="margin-top:22px;max-width:520px"><p style="margin:0;font:700 44px 'Space Grotesk',sans-serif">${p['price']} <span style="font:500 16px Inter,sans-serif;color:var(--mut)">USD · one-time payment</span></p><p class="note" style="margin:6px 0 16px">Format: {p['fmt']}. Instant download after payment. Taxes calculated at checkout. 14-day money-back guarantee.</p>{buybtn(p,subj)}</div>'''
+GUMJS='<script src="https://gumroad.com/js/gumroad.js"></script>' if LIVE else ''
 def ld(p):
     return json.dumps({"@context":"https://schema.org","@type":"Product","name":html.unescape(p['name']),"description":p['short'],"brand":{"@type":"Brand","name":"Mind XAI"},"offers":{"@type":"Offer","price":f"{p['price']}.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":f"https://mindxai.org/{p['slug']}.html"}})
 def page(p, head, top, FOOT):
@@ -72,9 +82,9 @@ def page(p, head, top, FOOT):
     f'''<main><section class="pagehead band"><div class="wrap"><p class="kicker">Digital product · {p['kind']}</p><h1>{p['name']}</h1><p class="lead">{p['lead']}</p>{buybox(p)}</div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>A look inside</h2><p class="lead">Example rows from the product.</p></div>{table(p)}{note}</div></section>
 <section class="band"><div class="wrap grid2"><div><h2>What's included</h2><ul>{''.join(f'<li>{i}</li>' for i in p['incl'])}</ul></div>
-<div><h2>Who it is for</h2><p>{p['who']}</p><h2>How you get it</h2><p>Pay once. You get a download link by email straight away. Use it inside your own business on all your computers.</p><h2>Questions</h2><p>Email founder@mindxai.org or WhatsApp +92 311 8530321. Read our <a href="terms.html">Terms</a>, <a href="refund-policy.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. See <a href="products.html">all products</a>.</p></div></div></section></main>'''+FOOT+'</body></html>')
+<div><h2>Who it is for</h2><p>{p['who']}</p><h2>How you get it</h2><p>Pay once. You get a download link by email straight away. Use it inside your own business on all your computers.</p><h2>Questions</h2><p>Email founder@mindxai.org or WhatsApp +92 311 8530321. Read our <a href="terms.html">Terms</a>, <a href="refund-policy.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. See <a href="products.html">all products</a>.</p></div></div></section></main>'''+FOOT+GUMJS+'</body></html>')
 def store(head, top, FOOT):
     cards=''.join(f'''<a class="card post" href="{p['slug']}.html"><p class="kicker" style="margin:0 0 6px">{p['kind']}</p><h3>{p['name']}</h3><p class="note">{p['short']}</p><p style="font:700 26px 'Space Grotesk',sans-serif;margin:10px 0 4px">${p['price']}</p><span class="more">See details →</span></a>''' for p in PRODUCTS)
     return (head('Products: templates and courses for fleets | Mind XAI','Excel templates, a mini-course and a procurement guide for trucking, rental and fleet businesses. One-time prices from $15.','products.html')+top('products.html')+
     f'''<main><section class="pagehead band"><div class="wrap"><p class="kicker">Digital products</p><h1>Tools for fleet and trucking businesses</h1><p class="lead">Templates, a short course and a guide, built from real fleet and back-office work. One-time payment, instant download, 14-day money-back guarantee.</p></div></section>
-<section class="band"><div class="wrap"><div class="grid3">{cards}</div><p class="note" style="margin-top:18px">Prices in USD. Orders are processed by our reseller Paddle.com, the Merchant of Record. See our <a href="terms.html">Terms</a> and <a href="refund-policy.html">Refund Policy</a>.</p></div></section></main>'''+FOOT+'</body></html>')
+<section class="band"><div class="wrap"><div class="grid3">{cards}</div><p class="note" style="margin-top:18px">Prices in USD. Checkout, payment and sales tax are handled by Gumroad. See our <a href="terms.html">Terms</a> and <a href="refund-policy.html">Refund Policy</a>.</p></div></section></main>'''+FOOT+'</body></html>')
