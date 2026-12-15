@@ -41,9 +41,9 @@ SERV=[('call','AI Strategy Call','$49','/ 1 hour',['Review of your business and 
 ('automation','Business AI Automation','from $199','',['WhatsApp and website chat assistants that answer customers 24/7','Private AI assistant that runs on your own computer, no cloud','Automatic lead capture, follow-ups and daily reports'],'Get a quote','Hi, I am interested in Business AI Automation',True),
 ('web','AI Websites & Apps','from $299','',['Fast business websites with SEO set up from day one','Booking, quote and dashboard systems','Mobile-first, with AI chat and lead forms built in'],'Get a quote','Hi, I would like a website or app',False),
 ('fleet','Fleet AI Pilot','from $1,500','/ 60 days',['For trucking, bus and logistics companies','On-vehicle AI: fatigue, harsh driving, faults and fuel','Keeps working with no signal; data stays with you'],'Apply for a pilot','Hi, I would like to discuss a Fleet AI Pilot',False)]
-PAY={'call':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxfounder.gumroad.com/l/yhapm">Pay $49 online &amp; book</a>',
-'automation':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxfounder.gumroad.com/l/npytrj">Pay $199 online · WhatsApp AI</a>',
-'web':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxfounder.gumroad.com/l/eszzfu">Pay $299 online · 5-page site</a>'}
+PAY={'call':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxai.gumroad.com/l/yhapm">Pay $49 online &amp; book</a>',
+'automation':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxai.gumroad.com/l/npytrj">Pay $199 online · WhatsApp AI</a>',
+'web':'<a class="btn ghost gumroad-button" style="margin-top:10px" href="https://mindxai.gumroad.com/l/eszzfu">Pay $299 online · 5-page site</a>'}
 def cards():
     o=''
     for i,t,p,u,li,b,m,f in SERV:

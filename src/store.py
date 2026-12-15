@@ -1,5 +1,5 @@
 # Digital products sold through Gumroad (seller: mindxfounder). Prices must match Gumroad.
-GUMROAD_USER='mindxfounder'
+GUMROAD_USER='mindxai'
 LIVE=True  # Gumroad products published 15 Dec 2026
 GUM={'fleet-profit-tracker':'znwqig','fleet-maintenance-fuel-log':'ogtcwx','load-invoice-tracker':'deyjhp','insurance-coi-tracker':'ejvsig','freight-paperwork-101':'cebnxk','fleet-procurement-playbook':'dqiauk','fleet-owner-toolkit':'vxyrly'}
 import json, html
@@ -88,4 +88,4 @@ def store(head, top, FOOT):
     return (head('Products: templates and courses for fleets | Mind XAI','Excel templates, a mini-course and a procurement guide for trucking, rental and fleet businesses. One-time prices from $15.','products.html')+top('products.html')+
     f'''<main><section class="pagehead band"><div class="wrap"><p class="kicker">Digital products</p><h1>Tools for fleet and trucking businesses</h1><p class="lead">Templates, a short course and a guide, built from real fleet and back-office work. One-time payment, instant download, 14-day money-back guarantee.</p></div></section>
 <section class="band"><div class="wrap"><div class="grid3">{cards}</div><p class="note" style="margin-top:18px">Prices in USD. Checkout, payment and sales tax are handled by Gumroad. See our <a href="terms.html">Terms</a> and <a href="refund-policy.html">Refund Policy</a>.</p></div></section>
-<section class="band"><div class="wrap"><div class="card" style="max-width:760px"><p class="kicker" style="margin:0 0 6px">Affiliate program</p><h2 style="margin-top:0">Earn 30% recommending our tools</h2><p>Work with trucking companies, dispatchers or fleet owners? Share our templates and course with your own link and earn 30% of every digital product sale (10% on services). Sign-up, tracking and payouts are handled by Gumroad.</p><a class="btn hv" href="https://mindxfounder.gumroad.com/affiliates">Become an affiliate</a></div></div></section></main>'''+FOOT+'</body></html>')
+<section class="band"><div class="wrap"><div class="card" style="max-width:760px"><p class="kicker" style="margin:0 0 6px">Affiliate program</p><h2 style="margin-top:0">Earn 30% recommending our tools</h2><p>Work with trucking companies, dispatchers or fleet owners? Share our templates and course with your own link and earn 30% of every digital product sale (10% on services). Sign-up, tracking and payouts are handled by Gumroad.</p><a class="btn hv" href="https://mindxai.gumroad.com/affiliates">Become an affiliate</a></div></div></section></main>'''+FOOT+'</body></html>')
