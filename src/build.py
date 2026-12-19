@@ -275,6 +275,8 @@ for name,src in pages.items():
     open(os.path.join(OUT,name),'w').write(src.replace('<main>','<main id="main">',1))
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if p=="index.html" else p}</loc><lastmod>2026-12-08</lastmod></url>' for p in [q for q in pages if q not in ('thank-you.html','downloads.html')])+'</urlset>\n')
+from xml.sax.saxutils import escape as _x
+open(os.path.join(OUT,'rss.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mind XAI Guides</title><link>'+SITE+'/blog.html</link><atom:link href="'+SITE+'/rss.xml" rel="self" type="application/rss+xml"/><description>Practical notes on business AI, back-office work and fleet safety from Mind XAI.</description><language>en</language>'+''.join(f'<item><title>{_x(t)}</title><link>{SITE}/blog-{sl}</link><guid isPermaLink="true">{SITE}/blog-{sl}</guid><description>{_x(d)}</description><category>{_x(tg)}</category><pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate></item>' for sl,t,d,tg,b in POSTS)+'</channel></rss>\n')
 import shutil
 shutil.copytree(os.path.join(D,'assets'),os.path.join(OUT,'assets'),dirs_exist_ok=True)
 open(os.path.join(OUT,'assets','style.css'),'a').write(CSS+more2.CSS2+more3.CSS3)
