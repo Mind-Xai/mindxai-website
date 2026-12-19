@@ -217,6 +217,10 @@ for _p in store.PRODUCTS:
 pages['fleet-profit-tracker.html']=pages['fleet-profit-tracker.html'].replace('</body></html>',store.GUMJS+'</body></html>').replace('Read our <a href="terms.html">Terms</a>','See <a href="products.html">all products</a>. Read our <a href="terms.html">Terms</a>')
 
 # ---------- Blog ----------
+# Publish dates per post slug (YYYY-MM-DD). Posts not listed use 2026-12-04. Newest posts go FIRST in POSTS.
+POST_DATES={}
+import datetime as _dt
+def _pd(slug): return _dt.date.fromisoformat(POST_DATES.get(slug,'2026-12-04'))
 POSTS=[
 ('offline-ai-for-trucks.html','Offline AI for trucks: keeping fleets safe where there is no signal','How on-vehicle (edge) AI keeps fatigue, harsh-driving and fault alerts working on routes with no mobile signal, and what to check before you buy.','Fleet AI','''
 <p>Most fleet telematics and dashcam systems send data to the cloud first and think later. That works in cities. On long highways, desert routes and mountain passes, coverage drops, and so do the alerts that matter most.</p>
@@ -254,8 +258,8 @@ POSTS=[
 <p>Mind XAI's <a href="fleet-ai.html">Fleet AI pilot</a> follows this structure over 60 days, starting from $1,500 for up to five vehicles.</p>'''),
 ]
 def blogpage(slug,title,desc,tag,body):
-    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BlogPosting","headline":title,"description":desc,"datePublished":"2026-12-04","author":{"@type":"Person","name":"Wajahat Ali Khan"},"publisher":{"@type":"Organization","name":"Mind XAI LLC","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.png"}},"mainEntityOfPage":SITE+"/blog-"+slug})+'</script>'
-    return head(title+' | Mind XAI',desc,'blog-'+slug,ld)+top('blog.html')+f'<main><section class="pagehead band"><div class="wrap"><p class="kicker">{tag} · 4 December 2026 · Wajahat Ali Khan</p><h1>{title}</h1><p class="lead">{desc}</p></div></section><section class="band"><div class="wrap legal glass article">{body}<div class="inline-news">{more2.news_form('nl-a')}</div></div></section>'+cta()+'</main>'+FOOT+'</body></html>'
+    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BlogPosting","headline":title,"description":desc,"datePublished":_pd(slug).isoformat(),"author":{"@type":"Person","name":"Wajahat Ali Khan"},"publisher":{"@type":"Organization","name":"Mind XAI LLC","logo":{"@type":"ImageObject","url":SITE+"/assets/logo.png"}},"mainEntityOfPage":SITE+"/blog-"+slug})+'</script>'
+    return head(title+' | Mind XAI',desc,'blog-'+slug,ld)+top('blog.html')+f'<main><section class="pagehead band"><div class="wrap"><p class="kicker">{tag} · {_pd(slug).day} {_pd(slug).strftime('%B %Y')} · Wajahat Ali Khan</p><h1>{title}</h1><p class="lead">{desc}</p></div></section><section class="band"><div class="wrap legal glass article">{body}<div class="inline-news">{more2.news_form('nl-a')}</div></div></section>'+cta()+'</main>'+FOOT+'</body></html>'
 for slug,title,desc,tag,body in POSTS:
     pages['blog-'+slug]=blogpage(slug,title,desc,tag,body)
 pages['blog.html']=head('Blog | AI for Business and Fleets | Mind XAI','Practical guides on business AI automation, WhatsApp assistants, offline fleet AI and driver safety from Mind XAI.','blog.html')+top('blog.html')+'<main><section class="pagehead band"><div class="wrap"><h1>Guides</h1><p class="lead">Practical notes on business AI and fleet safety. No hype.</p></div></section><section class="band"><div class="wrap grid3">'+''.join(f'<a class="card post" href="blog-{s}"><span class="tag2">{tg}</span><h3>{t}</h3><p class="note">{d}</p><span class="more">Read guide →</span></a>' for s,t,d,tg,b in POSTS)+'</div></section>'+cta()+'</main>'+FOOT+'</body></html>'
@@ -276,7 +280,7 @@ for name,src in pages.items():
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if p=="index.html" else p}</loc><lastmod>2026-12-08</lastmod></url>' for p in [q for q in pages if q not in ('thank-you.html','downloads.html')])+'</urlset>\n')
 from xml.sax.saxutils import escape as _x
-open(os.path.join(OUT,'rss.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mind XAI Guides</title><link>'+SITE+'/blog.html</link><atom:link href="'+SITE+'/rss.xml" rel="self" type="application/rss+xml"/><description>Practical notes on business AI, back-office work and fleet safety from Mind XAI.</description><language>en</language>'+''.join(f'<item><title>{_x(t)}</title><link>{SITE}/blog-{sl}</link><guid isPermaLink="true">{SITE}/blog-{sl}</guid><description>{_x(d)}</description><category>{_x(tg)}</category><pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate></item>' for sl,t,d,tg,b in POSTS)+'</channel></rss>\n')
+open(os.path.join(OUT,'rss.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mind XAI Guides</title><link>'+SITE+'/blog.html</link><atom:link href="'+SITE+'/rss.xml" rel="self" type="application/rss+xml"/><description>Practical notes on business AI, back-office work and fleet safety from Mind XAI.</description><language>en</language>'+''.join(f'<item><title>{_x(t)}</title><link>{SITE}/blog-{sl}</link><guid isPermaLink="true">{SITE}/blog-{sl}</guid><description>{_x(d)}</description><category>{_x(tg)}</category><pubDate>{_pd(sl).strftime("%a, %d %b %Y")} 09:00:00 +0000</pubDate></item>' for sl,t,d,tg,b in POSTS)+'</channel></rss>\n')
 import shutil
 shutil.copytree(os.path.join(D,'assets'),os.path.join(OUT,'assets'),dirs_exist_ok=True)
 open(os.path.join(OUT,'assets','style.css'),'a').write(CSS+more2.CSS2+more3.CSS3)
