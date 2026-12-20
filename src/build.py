@@ -276,6 +276,7 @@ pages['resources.html']=more3.resources(*A)
 pages['downloads.html']=more3.downloads(head,top,FOOT)
 for name,src in pages.items():
     if 'class="brandvid"' in src: src=src.replace('</body>',BVJS+'</body>',1)
+    src=src.replace('</body>',f'<script src="assets/chat.js?v={VER}" defer></script></body>',1)
     open(os.path.join(OUT,name),'w').write(src.replace('<main>','<main id="main">',1))
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if p=="index.html" else p}</loc><lastmod>2026-12-08</lastmod></url>' for p in [q for q in pages if q not in ('thank-you.html','downloads.html')])+'</urlset>\n')
