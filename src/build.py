@@ -220,10 +220,32 @@ pages['fleet-profit-tracker.html']=pages['fleet-profit-tracker.html'].replace('<
 
 # ---------- Blog ----------
 # Publish dates per post slug (YYYY-MM-DD). Posts not listed use 2026-12-04. Newest posts go FIRST in POSTS.
-POST_DATES={}
+POST_DATES={'ai-website-small-business-checklist.html':'2026-12-21'}
 import datetime as _dt
 def _pd(slug): return _dt.date.fromisoformat(POST_DATES.get(slug,'2026-12-04'))
 POSTS=[
+('ai-website-small-business-checklist.html','AI website for a small business: what to check before you pay','How to choose an AI-built website for your small business: builder or developer, speed, Google rules, ownership, and a 9-point checklist before you pay.','AI Websites','''
+<p>AI has made it quick and cheap to put a website online. That is good news for a small shop, clinic, workshop or transport company. But a page that looks finished is not always a page that brings enquiries. Before you pay a builder, a freelancer or a studio, use this guide to check what you are really getting.</p>
+<h2>What "AI website" can mean</h2>
+<p>The term covers two different things, so ask which one is on offer:</p>
+<ul><li><b>A website made with AI:</b> AI helps write the text, code or layout. This mainly saves time.</li><li><b>A website with AI inside:</b> visitors can use a chat assistant that answers questions and collects enquiries.</li></ul>
+<p>You can have one without the other. If most of your customers already message you, a <a href="blog-whatsapp-ai-assistant-small-business.html">WhatsApp AI assistant</a> may be worth more than extra pages.</p>
+<h2>Do it yourself or hire someone?</h2>
+<p>A do-it-yourself AI builder is a sensible choice if you need a simple information page, have time to edit it, and are happy with a standard design. Check the monthly fee, the cost of add-ons, and whether you can move the site elsewhere later.</p>
+<p>Hire help when the site must connect to other tools, such as a booking calendar, a customer list or online payments. Do the same if you work in a regulated field such as health, law or finance, where wrong wording can cause real problems.</p>
+<h2>What the site must do well</h2>
+<ul><li><b>Say what you do at once:</b> service, area and how to contact you, all visible on a phone without scrolling far.</li><li><b>Load quickly:</b> Google recommends that the main content of a page appears within 2.5 seconds, that the page responds to a tap in under 200 milliseconds, and that the layout does not jump around (a shift score below 0.1). These measures are called <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" rel="noopener" target="_blank">Core Web Vitals</a>.</li><li><b>Use real information:</b> your own photos, prices, service areas and answers.</li><li><b>Send enquiries somewhere you will see them:</b> email or WhatsApp, tested before launch.</li></ul>
+<h2>Will Google accept AI-written text?</h2>
+<p>Using AI to help with content is allowed. The risk is publishing many pages that add nothing for the reader, which <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="noopener" target="_blank">Google's guidance</a> says may break its spam policies. A few accurate pages about your own work are better than fifty generic ones. Read every line before it goes live, because AI can state wrong prices or promises with confidence.</p>
+<p>Be careful with anyone who guarantees a first-place ranking. Good setup helps Google find and understand your site, but nobody outside Google controls the results.</p>
+<h2>Checklist before you pay</h2>
+<ol><li>Is the domain name registered in my name, with my own login?</li><li>Can I get a copy of the site, text and images if I leave?</li><li>What is included: how many pages, and how many rounds of changes?</li><li>What will I pay each month or year for hosting, domain and tools?</li><li>Are page titles, descriptions and a sitemap set up?</li><li>Will you connect Google Search Console and give me access?</li><li>Has the contact form been tested on a real phone?</li><li>If there is an AI chat, what does it do when it does not know the answer?</li><li>Who fixes problems after launch, and what does that cost?</li></ol>
+<p>Ask for the answers in writing. A clear seller will not mind.</p>
+<h2>What to prepare first</h2>
+<p>You can save time by collecting your logo, five to ten real photos, a list of services with prices or price ranges, your working hours and area, and the ten questions customers ask most. That list becomes your website text and, later, the knowledge for a chat assistant.</p>
+<h2>How Mind XAI can help</h2>
+<p>Mind XAI builds <a href="services.html#web">AI websites and apps</a> from $299, mobile-first, with search basics, lead forms and AI chat available. You get a fixed quote before any work starts. If you are not sure what you need, a $49 one-hour strategy call will help you decide.</p>
+<p>Message us on <a href="https://wa.me/923118530321?text=Hi%20Mind%20XAI%2C%20I%20need%20a%20website" rel="noopener" target="_blank">WhatsApp at +92 311 8530321</a> or email <a href="mailto:founder@mindxai.org">founder@mindxai.org</a>, tell us what your business does, and we will tell you honestly whether a simple builder is enough.</p>'''),
 ('offline-ai-for-trucks.html','Offline AI for trucks: keeping fleets safe where there is no signal','How on-vehicle (edge) AI keeps fatigue, harsh-driving and fault alerts working on routes with no mobile signal, and what to check before you buy.','Fleet AI','''
 <p>Most fleet telematics and dashcam systems send data to the cloud first and think later. That works in cities. On long highways, desert routes and mountain passes, coverage drops, and so do the alerts that matter most.</p>
 <h2>What "offline AI" means for a truck</h2>
