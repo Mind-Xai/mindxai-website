@@ -171,6 +171,12 @@ CSS4 = '''
 .ox-priv{padding:20px 24px}.ox-priv ul{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--mut)}
 .ox-final{display:flex;align-items:center;gap:24px;padding:28px;flex-wrap:wrap}.ox-final>div{flex:1;min-width:220px}
 @media(max-width:900px){.ox-row,.ox-flip .ox-row{grid-template-columns:minmax(0,1fr)}.ox-flip .ox-text{order:0}.ox-steps{grid-template-columns:minmax(0,1fr)}.ox-gal{grid-template-columns:minmax(0,1fr)}}
+/* --- 3D city: lit and featured pins --- */
+.world .pin.lit{border-color:var(--teal);background:rgba(16,22,34,.94);box-shadow:0 0 22px rgba(45,226,208,.35)}
+.world .pin.hot{border-color:rgba(232,60,245,.65);box-shadow:0 0 0 1px rgba(232,60,245,.25),0 0 26px rgba(232,60,245,.35)}
+.world .pin.hot::after{background:var(--mag)}
+.world .pin.below::after{bottom:auto;top:-7px}
+.world .pin.hot b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* --- small "Add to Chrome" banner --- */
 .oxb{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;max-width:min(560px,calc(100vw - 24px));border-radius:16px;background:rgba(16,18,28,.92);border:1px solid var(--edge);box-shadow:0 18px 50px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .45s cubic-bezier(.2,.9,.25,1.1)}
 .oxb[hidden]{display:none}
@@ -178,7 +184,7 @@ CSS4 = '''
 .oxb img{width:34px;height:34px;flex:none}.oxb p{margin:0;font-size:14px;line-height:1.35}.oxb p b{display:block;font-size:14.5px}.oxb p span{color:var(--mut);font-size:13px}
 .oxb .btn{padding:9px 14px;font-size:14px;white-space:nowrap}
 .oxb .x{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;padding:2px 6px;line-height:1}
-@media(max-width:520px){.oxb p span{display:none}}
+@media(max-width:520px){.oxb p span{display:none}.oxb{gap:8px}.oxb .btn{padding:8px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.oxb{transition:none}}
 '''
 
