@@ -2,10 +2,10 @@
 import json, html
 
 SITE = 'https://mindxai.org'
-VERSION = '1.0.5'
+VERSION = '1.0.6'
 DATE = '2026-12-23'
 SIZE_MB = 130
-SHA256 = 'b03f89cfaa0441089897c1bcda09000e67e216c51d3b16361f0db9bf09da54b1'
+SHA256 = '8dbb2887d9b528f56d92966f52dfb4fb5c61c16ec9d81099a9eb216ff27fc040'
 FILE = f'MindXAI_Offline_Setup_{VERSION}.exe'
 DL = f'https://github.com/Mind-Xai/mindxai-website/releases/download/desktop-v{VERSION}/{FILE}'
 
@@ -29,6 +29,8 @@ FAQS = [
  ('Do I need Ollama?', 'No. The AI engine (llama.cpp) is built in, and the app downloads a model for you on first start. If you already use Ollama, the app finds your models and uses them too.'),
  ('Is my data sent anywhere?', 'No. Your chats, files and screenshots are processed and saved on your computer. The only downloads are the AI model files you choose. Ollama cloud models are hidden on purpose.'),
  ('How is it different from the Chrome extension?', 'Same assistant, but as a Windows app: it has its own fast engine, works outside the browser, takes screenshots of any program, and can run commands after you approve them. The Chrome extension is better for working on web pages.'),
+ ('How does it update?', 'Automatically. When your computer is online, the app checks mindxai.org for a new version, downloads it in the background and installs it the next time the app starts (or when you click "Restart to update" in the tray). Every update is digitally signed by Mind XAI and checked before it runs, so a fake update cannot be installed. You can turn automatic updates off in the tray menu.'),
+ ('Is it safe from hackers?', 'It is built to be. Updates must carry Mind XAI\'s digital signature and match a signed checksum. Your chats and settings are encrypted on disk with Windows\' own user encryption. The app\'s pages cannot load anything from the internet, web pages cannot use its local AI engine, and commands only run after you approve each one.'),
  ('How do I uninstall it?', 'Windows Settings → Apps → Installed apps → Mind XAI Offline → Uninstall. It asks whether to keep or delete the downloaded models and chats.'),
 ]
 
@@ -94,7 +96,7 @@ def page(head, top, FOOT, cta):
 </div></section>
 <section class="band" id="privacy"><div class="wrap grid2"><div><p class="kicker">Privacy</p><h2>Your computer, your data</h2></div><div class="glass ox-priv"><ul>
 <li>The AI runs on your computer. Chats, files, invoices and screenshots stay there.</li><li>The app's pages cannot reach the internet; only model downloads you start do.</li>
-<li>Commands run only after you approve each one in a Windows dialog.</li><li>Built on open-source parts: Electron and llama.cpp (MIT licence).</li>
+<li>Commands run only after you approve each one in a Windows dialog.</li><li>Chats and settings are encrypted on disk with Windows' own user encryption.</li><li>Automatic updates are digitally signed; the app refuses any update without Mind XAI's signature.</li><li>Built on open-source parts: Electron and llama.cpp (MIT licence).</li>
 <li>Read the <a href="privacy.html#desktop-app">privacy policy</a>.</li></ul></div></div></section>
 <section class="band" id="faq"><div class="wrap"><div class="sec-head"><div><p class="kicker">Questions</p><h2>FAQ</h2></div></div>{faqs}</div></section>
 <section class="band"><div class="wrap ox-final glass"><img src="assets/offline/brain-128.png" alt="" width="72" height="72"><div><h2>Get Mind XAI Offline free</h2><p class="lead">Private AI for Windows. Prefer the browser? Get the <a href="offline-ai.html">Chrome extension</a>.</p></div>{btn}</div></section>
