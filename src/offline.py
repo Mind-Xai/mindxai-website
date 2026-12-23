@@ -116,7 +116,7 @@ def page(head, top, FOOT, cta):
 <p class="lead">Offline AI puts a ChatGPT-style assistant inside Chrome, but the AI runs on <b>your own computer</b>. Chat, ask your PDF and Excel files, write Urdu letters, use 11 PDF tools, take screenshots and record your screen. Nothing you type or open is uploaded.</p>
 <div class="ox-cta">{add_btn}<a class="btn ghost" href="#install">How to install</a></div>
 <ul class="ox-badges"><li>✓ Free, no sign-up</li><li>✓ Works offline</li><li>✓ Files never leave your PC</li><li>✓ English · Urdu · Roman Urdu</li></ul>
-<p class="note ox-ver">Newest version 2.7 (PDF tools, knowledge base, screenshots, recorder, New Tab) is rolling out on the Chrome Web Store.</p></div>
+<p class="note ox-ver">New: <a href="desktop-app.html">Offline AI for Windows</a>, a free desktop app with its own engine. Newest version 2.7 (PDF tools, knowledge base, screenshots, recorder, New Tab) is rolling out on the Chrome Web Store.</p></div>
 <figure class="ox-pic"><img src="assets/offline/01-private-ai-chat.jpg" alt="Offline AI side panel next to a web page" width="1280" height="800" fetchpriority="high"></figure>
 </div></section>
 <nav class="band ox-toc" aria-label="Features"><div class="wrap">{toc}<a href="#install">Install</a><a href="#commands">Commands</a><a href="#faq">FAQ</a></div></nav>
@@ -193,7 +193,7 @@ CSS4 = '''
 BANNER = f'''<div class="oxb" id="oxb" role="dialog" aria-label="Get Offline AI for Chrome" hidden><img src="assets/offline/brain-128.png" alt=""><p><b>Free: Offline AI for Chrome</b><span>Private AI that works without internet. Files never leave your PC.</span></p><a class="btn hv" id="oxb-go" href="{STORE.replace('utm_medium=website','utm_medium=banner')}" target="_blank" rel="noopener">Add to Chrome</a><button class="x" type="button" aria-label="Close">×</button></div>
 <script>(function(){{var b=document.getElementById("oxb");if(!b)return;var K="mx_oxb",ID="{EXT_ID}";
 var ua=navigator.userAgent,mob=/Mobi|Android|iPhone|iPad/i.test(ua),chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands&&navigator.userAgentData.brands.some(function(x){{return /Chromium|Google Chrome|Microsoft Edge|Brave|Opera/.test(x.brand)}}))||/Chrome\\//.test(ua);
-if(mob||!chromium||/offline-ai/.test(location.pathname))return;
+if(mob||!chromium||/offline-ai|desktop-app/.test(location.pathname))return;
 try{{var t=+localStorage.getItem(K);if(t&&Date.now()-t<12096e5)return}}catch(e){{}}
 function hide(save){{b.classList.remove("on");setTimeout(function(){{b.hidden=true}},500);if(save)try{{localStorage.setItem(K,Date.now())}}catch(e){{}}}}
 b.querySelector(".x").onclick=function(){{hide(true)}};document.getElementById("oxb-go").addEventListener("click",function(){{hide(true)}});
